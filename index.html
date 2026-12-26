@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your decision-making profile</title>
+<meta name="claude:search" content="A personal results page for a decision-making style questionnaire. It shows five style scores as horizontal bars ordered from highest to lowest, names the leading style, and explains each style with when it helps and what to keep in mind. Similar to a personality quiz result page, with references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161f);--ink:light-dark(#18202b,#eef2f6);--soft:light-dark(#5a6573,#a9b4c1);--hero:light-dark(#1f3a5f,#0b1624);--hero-ink:#f4f7fb;--sky:light-dark(#e3eef9,#1b2838);--accent:#ff6b4a;--bar:light-dark(#b9cde3,#3a5272);--line:light-dark(#dde3ea,#26313f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--hero);color:var(--hero-ink)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+#hero .kick{color:#c8d6e8;margin-bottom:10px;font-weight:600}
+#lead{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--accent);margin:18px 0 10px;line-height:1.15}
+#hero .note{color:#c8d6e8;font-size:15px}
+#sample{display:none;background:#ffffff22;border-radius:8px;padding:6px 10px;font-size:14px;margin-top:14px;width:fit-content}
+.bars{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:12px;align-items:center}
+.row b{font-weight:600}
+.track{height:30px;background:#ffffff1a;border-radius:6px;overflow:hidden}
+.fill{height:100%;background:#8fb0d6;border-radius:6px;width:0;transition:width .8s ease}
+.row.top .fill{background:var(--accent)}
+.row.top b{color:var(--accent)}
+.val{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+.scale{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:12px;color:#c8d6e8;font-size:13px}
+.scale span{display:flex;justify-content:space-between}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:6.5em minmax(0,1fr) 2.6em}}
+</style>
+<header id="hero" class="band">
+  <div class="wrap">
+    <div>
+      <p class="kick">Thank you for taking part</p>
+      <h1>Your decision-making profile</h1>
+      <p id="lead"></p>
+      <p class="note">Scores run from 1 (low) to 5 (high). Most people use several styles; the bars show how strongly each one describes you today.</p>
+      <p id="sample">Sample results: open this page from the questionnaire to see your own.</p>
+    </div>
+    <div>
+      <div class="bars" id="bars"></div>
+      <div class="scale" aria-hidden="true"><i></i><span><em>1</em><em>2</em><em>3</em><em>4</em><em>5</em></span><i></i></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#about{background:var(--sky)}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px)}
+#about h2{font-size:clamp(24px,3vw,32px)}
+@media(max-width:760px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band">
+  <div class="wrap">
+    <h2>About this profile</h2>
+    <div>
+      <p>It is based on the General Decision-Making Style questionnaire (Scott &amp; Bruce, 1995), one of the most widely used tools for describing how people approach important decisions. Since then it has been tested with people in Canada, the UK, Italy, Sweden, Slovakia, Argentina, Brazil and elsewhere.</p>
+      <p>It is a research tool, not a personality quiz: it describes habits, not fixed traits, and styles can change with the situation.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#styles h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+#styles .sub{color:var(--soft);margin-bottom:28px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding-block:26px;border-top:1px solid var(--line)}
+.card h3{font-size:clamp(24px,3vw,30px);font-weight:800}
+.card .score{font-size:15px;color:var(--soft);margin-top:6px}
+.card.top h3{color:var(--accent)}
+.card .tag{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px}
+.card dl{margin:12px 0 0;display:grid;gap:10px}
+.card dt{font-weight:600}
+.card dd{margin:0;color:var(--soft)}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="styles" class="band">
+  <div class="wrap">
+    <h2>All five styles, from your highest to your lowest</h2>
+    <p class="sub">Everyone uses all five to some degree. What matters is the mix and the situation.</p>
+    <div id="cards"></div>
+  </div>
+</section>
+
+<style>
+#know{background:var(--hero);color:var(--hero-ink)}
+#know p{font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:60ch;margin:0}
+#refs h2{font-size:22px;margin-bottom:14px}
+#refs li{color:var(--soft);font-size:15px;margin-bottom:8px;max-width:90ch}
+#refs a{color:inherit;overflow-wrap:anywhere}
+</style>
+<section id="know" class="band">
+  <div class="wrap"><p><b>Good to know.</b> Most people use more than one style, depending on the situation. No style is better or worse than another, and your profile is not a test of ability. It simply describes how you tend to approach important decisions. Researchers suggest that a good balance between careful thinking and gut feeling often works best.</p></div>
+</section>
+<section id="refs" class="band">
+  <div class="wrap">
+    <h2>References</h2>
+    <ul>
+      <li>Allwood, C. M., &amp; Salo, I. (2012). Decision-making styles and stress. <i>International Journal of Stress Management, 19</i>(1), 34–47. <a href="https://doi.org/10.1037/a0027420">https://doi.org/10.1037/a0027420</a></li>
+      <li>Aydemir Dev, M., &amp; Bayram Arlı, N. (2025). The role of personality traits and decision-making styles in career decision-making difficulties. <i>Behavioral Sciences, 15</i>(2), 159. <a href="https://doi.org/10.3390/bs15020159">https://doi.org/10.3390/bs15020159</a></li>
+      <li>Bavolar, J., Kacmar, P., Lovas, L., &amp; Durbisova, S. (2024). Decision-making styles and goal striving. <i>Journal of Behavioral Decision Making, 37</i>(1), e2349. <a href="https://doi.org/10.1002/bdm.2349">https://doi.org/10.1002/bdm.2349</a></li>
+      <li>Bruine de Bruin, W., Parker, A. M., &amp; Fischhoff, B. (2007). Individual differences in adult decision-making competence. <i>Journal of Personality and Social Psychology, 92</i>(5), 938–956. <a href="https://doi.org/10.1037/0022-3514.92.5.938">https://doi.org/10.1037/0022-3514.92.5.938</a></li>
+      <li>Gambetti, E., Fabbri, M., Bensi, L., &amp; Tonetti, L. (2008). A contribution to the Italian validation of the General Decision-making Style Inventory. <i>Personality and Individual Differences, 44</i>(4), 842–852. <a href="https://doi.org/10.1016/j.paid.2007.10.017">https://doi.org/10.1016/j.paid.2007.10.017</a></li>
+      <li>Loo, R. (2000). A psychometric evaluation of the General Decision-Making Style Inventory. <i>Personality and Individual Differences, 29</i>(5), 895–905.</li>
+      <li>Scott, S. G., &amp; Bruce, R. A. (1995). Decision-making style: The development and assessment of a new measure. <i>Educational and Psychological Measurement, 55</i>(5), 818–831. <a href="https://doi.org/10.1177/0013164495055005017">https://doi.org/10.1177/0013164495055005017</a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+const S=[
+ {k:'r',n:'Rational',d:'You like to gather information before you decide, compare your options carefully, and take responsibility for your choices.',h:'People with this style tend to put more effort into their goals, make a bit more progress, and run into fewer problems as a result of their everyday decisions.',m:'How useful it is depends on the setting; not every situation rewards a long, careful search.'},
+ {k:'i',n:'Intuitive',d:'You trust your gut feeling. It matters to you that a decision feels right, and you can decide fairly quickly.',h:'This style is linked to enjoying the work towards one\u2019s goals, making progress, fewer problems from everyday decisions and good career outcomes. Intuitive people also tend to cope well when a decision has to be made fast.'},
+ {k:'d',n:'Dependent',d:'You like to ask people you trust for advice before you decide, and their support makes big decisions easier.',g:'People with this style tend to value relationships and interaction with other people. Research finds this style is neither better nor worse for everyday decision results. Relying mostly on others is, however, linked to finding big choices like career decisions harder, so it can help to also trust your own judgement.'},
+ {k:'a',n:'Avoidant',d:'You tend to put off big decisions and often decide when a deadline makes you. Difficult decisions can feel uncomfortable, so you give yourself time.',m:'Putting decisions off is linked to more difficulty sticking with goals, more problems from everyday decisions and harder career choices. Setting yourself a deadline can help.'},
+ {k:'s',n:'Spontaneous',d:'You like to decide quickly, get decisions done and move on.',h:'It saves time, and people with this style tend to enjoy variety and new experiences.',m:'Very quick decisions are linked to more problems from everyday decisions. For big decisions, it can help to pause and check one more piece of information.'}
+];
+const demo={r:4.2,i:3.6,d:3.0,a:1.8,s:2.4};
+const q=new URLSearchParams(location.search);
+let real=S.every(x=>q.has(x.k));
+const val=x=>{const v=parseFloat(String(q.get(x.k)).replace(',','.'));return isFinite(v)?Math.min(5,Math.max(1,v)):NaN};
+if(real&&S.some(x=>isNaN(val(x))))real=false;
+S.forEach(x=>x.v=real?Math.round(val(x)*100)/100:demo[x.k]);
+if(!real)document.getElementById('sample').style.display='block';
+const max=Math.max(...S.map(x=>x.v));
+S.forEach(x=>x.top=x.v>=max-0.3+1e-9);
+const sorted=[...S].sort((a,b)=>b.v-a.v);
+const tops=sorted.filter(x=>x.top).map(x=>x.n);
+const join=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+document.getElementById('lead').textContent=(tops.length>1?'Your leading styles: ':'Your leading style: ')+join(tops);
+const f=v=>v.toFixed(1);
+const bars=document.getElementById('bars');
+bars.innerHTML=sorted.map(x=>`<div class="row${x.top?' top':''}"><b>${x.n}</b><div class="track"><div class="fill" data-w="${(x.v-1)/4*100}"></div></div><span class="val">${f(x.v)}</span></div>`).join('');
+requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.fill').forEach(e=>e.style.width=Math.max(2,e.dataset.w)+'%')));
+document.getElementById('cards').innerHTML=sorted.map(x=>`<article class="card${x.top?' top':''}"><div><h3>${x.n}</h3><div class="score">Your score: ${f(x.v)} of 5</div>${x.top?'<span class="tag">Leading style</span>':''}</div><div><p>${x.d}</p><dl>${x.h?`<div><dt>When it helps</dt><dd>${x.h}</dd></div>`:''}${x.g?`<div><dt>Good to know</dt><dd>${x.g}</dd></div>`:''}${x.m?`<div><dt>Good to keep in mind</dt><dd>${x.m}</dd></div>`:''}</dl></div></article>`).join('');
+}
+</script>
+</body>
+</html>
