@@ -148,11 +148,24 @@ dl.info dd{margin:0;color:var(--soft)}
 #study p{max-width:68ch;margin:0}
 @media(max-width:760px){#study .wrap{grid-template-columns:minmax(0,1fr)}}
 #study a{color:#c4432a;font-weight:600}
+.evidence{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sharerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+#study a.sharealt,.sharealt{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 16px;min-height:48px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+.sharealt:hover{border-color:var(--soft)}
 </style>
 <section id="study" class="band">
   <div class="wrap">
     <h2>About this study</h2>
-    <div><p>This survey looks at how decision-making styles and consumer self-confidence relate to how people use and trust AI when shopping. Thank you for helping! If you have any questions or would like to hear about the findings, please contact Rossitsa Tsanova, <a href="mailto:rossitsa.tsanova@gmail.com">rossitsa.tsanova@gmail.com</a>.</p></div>
+    <div><p>This survey looks at how decision-making styles and consumer self-confidence relate to how people use and trust AI when shopping. Thank you for helping! If you have any questions or would like to hear about the findings, please contact Rossitsa Tsanova, <a href="mailto:rossitsa.tsanova@gmail.com">rossitsa.tsanova@gmail.com</a>.</p>
+    <div class="evidence">
+      <p><b>Help build the evidence.</b> The findings aim to show how people use AI when they shop, with practical value for marketing, sales and customer support. Sharing the survey with colleagues and friends makes the results more reliable.</p>
+      <div class="sharerow">
+        <button type="button" class="sharebtn" data-src="share">Share the survey</button>
+        <a class="sharealt" id="li-share" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <button type="button" class="sharealt copybtn" data-src="share-copy">Copy link</button>
+        <span class="copied" aria-live="polite"></span>
+      </div>
+    </div></div>
   </div>
 </section>
 <style>
@@ -220,6 +233,8 @@ if(!rest.length)document.getElementById('others').hidden=true;
 const acc=document.getElementById('acc');
 acc.innerHTML=rest.map(x=>`<details class="acc"><summary><b>${x.n}</b><span class="v">${f(x.v)}</span><span class="chev" aria-hidden="true"></span></summary><div class="body">${img(x,'lazy')}<div><p>${x.d}</p>${info(x)}</div></div></details>`).join('');
 const SHARE_URL='https://tsanova.github.io/dms-and-ai/';
+document.getElementById('li-share').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(SHARE_URL+'?src=share-linkedin');
+document.querySelectorAll('.copybtn').forEach(btn=>btn.addEventListener('click',async()=>{const url=SHARE_URL+'?src='+btn.dataset.src;const note=btn.parentElement.querySelector('.copied');try{await navigator.clipboard.writeText(url);note.textContent='Link copied.'}catch(e){note.textContent=url}}));
 document.querySelectorAll('.sharebtn').forEach(btn=>btn.addEventListener('click',async()=>{
   const url=SHARE_URL+'?src='+encodeURIComponent(btn.dataset.src||'share');
   const data={title:'Decision-making styles & AI',text:'How do you make decisions? This short survey shows your decision-making style scores at the end. It takes 12\u201315 minutes and helps a master\u2019s study at Sofia University.',url};
