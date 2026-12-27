@@ -251,7 +251,7 @@ async function makeCard(){
   const lh=names.length>1?92:108;let x=P,y=P+lh;
   parts.forEach(([s,col])=>{s.split(/(\s+)/).forEach(w=>{if(!w)return;const ww=g.measureText(w).width;if(x+ww>W-P&&w.trim()){x=P;y+=lh}if(!w.trim()&&x===P)return;g.fillStyle=col;g.fillText(w,x,y);x+=ww})});
   y+=lh;g.fillStyle='#ffffff';g.fillText('What about you?',P,y);
-  const py=y+60,ph=820,pw=W-2*P;
+  const py=y+60,pw=W-2*P,ph=Math.min(1000,H-P-230-56-66-56-py);
   const rr=(X,Y,w,h,r)=>{g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath()};
   g.fillStyle='#2b4c78';rr(P,py,pw,ph,44);g.fill();
   if(im.naturalWidth){const s=Math.min((pw-160)/im.naturalWidth,(ph-140)/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.drawImage(im,P+(pw-iw)/2,py+(ph-ih)/2+20,iw,ih)}
