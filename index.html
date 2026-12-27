@@ -67,7 +67,8 @@ p{margin:0 0 12px;max-width:68ch}
 .lcard{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(18px,3vw,44px);align-items:start;padding-block:22px}
 .lcard+.lcard{border-top:1px solid var(--line)}
 .lcard .tag{display:inline-block;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px}
-.lcard h3{font-size:clamp(28px,3.6vw,38px);font-weight:800;color:var(--accent);margin:10px 0 4px}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 4px}
+.lcard h3{font-size:clamp(28px,3.6vw,38px);font-weight:800;color:var(--accent);margin:0}
 .score{font-size:15px;color:var(--soft);margin-bottom:12px}
 dl.info{margin:14px 0 0;display:grid;gap:12px}
 dl.info dt{font-weight:600}
@@ -85,19 +86,19 @@ dl.info dd{margin:0;color:var(--soft)}
 .acc .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(16px,3vw,36px);padding:0 4px 22px}
 .acc .ill{padding:12px}.acc .ill img{max-height:150px}
 #know{background:var(--hero);color:var(--hero-ink)}
-#know .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,56px);align-items:center}
-#know img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
-#know h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:14px}
+#know .khead{display:flex;align-items:center;gap:clamp(16px,3vw,28px);margin-bottom:18px}
+#know img{display:block;width:clamp(90px,14vw,140px);height:auto;flex:none}
+#know h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin:0}
 #know p{font-size:clamp(18px,2.1vw,22px);line-height:1.45;max-width:52ch;margin:0;color:#dbe5f1}
 #about{background:var(--sky)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px)}
 #about h2{font-size:clamp(24px,3vw,32px)}
-@media(max-width:760px){.lcard,.acc .body,#know .wrap,#about .wrap{grid-template-columns:minmax(0,1fr)}.acc .ill img{max-height:130px}.lcard .ill img{max-height:200px}#know img{max-width:220px}}
+@media(max-width:760px){.lcard,.acc .body,#about .wrap{grid-template-columns:minmax(0,1fr)}.acc .ill img{max-height:130px}.lcard .ill img{max-height:200px}}
 </style>
 <section id="leading" class="band">
   <div class="wrap">
     <h2 id="leadh">Your leading style</h2>
-    <p class="sub">The style that describes you most strongly today.</p>
+    <p class="sub">The style that describes your decision-making most strongly today.</p>
     <div id="lcards"></div>
   </div>
 </section>
@@ -112,9 +113,8 @@ dl.info dd{margin:0;color:var(--soft)}
 
 <section id="know" class="band">
   <div class="wrap">
-    <img src="img/know-light.png" alt="" width="473" height="640" loading="lazy">
+    <div class="khead"><img src="img/know-light.png" alt="" width="473" height="640" loading="lazy"><h2>Good to know</h2></div>
     <div>
-      <h2>Good to know</h2>
       <p>Most people use more than one style, depending on the situation. No style is better or worse than another, and your scores are not a test of ability. They simply describe how you tend to approach important decisions. Researchers suggest that a good balance between careful thinking and gut feeling often works best.</p>
     </div>
   </div>
@@ -196,12 +196,12 @@ const bars=document.getElementById('bars');
 bars.innerHTML=sorted.map(x=>`<div class="row${x.top?' top':''}"><b>${x.n}</b><div class="track"><div class="fill" data-w="${(x.v-1)/4*100}"></div></div><span class="val">${f(x.v)}</span></div>`).join('');
 requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.fill').forEach(e=>e.style.width=Math.max(2,e.dataset.w)+'%')));
 const IMG={r:'rational',i:'intuitive',d:'dependent',a:'avoidant',s:'spontaneous'};
-const info=x=>`<dl class="info">${x.h?`<div><dt>When it helps</dt><dd>${x.h}</dd></div>`:''}${x.g?`<div><dt>Good to know</dt><dd>${x.g}</dd></div>`:''}${x.m?`<div><dt>Good to keep in mind</dt><dd>${x.m}</dd></div>`:''}</dl>`;
+const info=x=>`<dl class="info">${x.h?`<div><dt>When it helps</dt><dd>${x.h}</dd></div>`:''}${x.g?`<div><dt>What research shows</dt><dd>${x.g}</dd></div>`:''}${x.m?`<div><dt>Good to keep in mind</dt><dd>${x.m}</dd></div>`:''}</dl>`;
 const img=(x,w)=>`<div class="ill"><img src="img/${IMG[x.k]}.png" alt="" loading="${w}"></div>`;
 const top=sorted.filter(x=>x.top), rest=sorted.filter(x=>!x.top);
 document.getElementById('leadh').textContent=top.length>1?'Your leading styles':'Your leading style';
-document.querySelector('#leading .sub').textContent=top.length>1?'The styles that describe you most strongly today.':'The style that describes you most strongly today.';
-document.getElementById('lcards').innerHTML=top.map(x=>`<article class="lcard">${img(x,'eager')}<div><span class="tag">Leading style</span><h3>${x.n}</h3><div class="score">Your score: ${f(x.v)} of 5</div><p>${x.d}</p>${info(x)}</div></article>`).join('');
+document.querySelector('#leading .sub').textContent=top.length>1?'The styles that describe your decision-making most strongly today.':'The style that describes your decision-making most strongly today.';
+document.getElementById('lcards').innerHTML=top.map(x=>`<article class="lcard">${img(x,'eager')}<div><div class="lhead"><h3>${x.n}</h3><span class="tag">Leading style</span></div><div class="score">Your score: ${f(x.v)} of 5</div><p>${x.d}</p>${info(x)}</div></article>`).join('');
 if(!rest.length)document.getElementById('others').hidden=true;
 const acc=document.getElementById('acc');
 acc.innerHTML=rest.map(x=>`<details class="acc"><summary><b>${x.n}</b><span class="v">${f(x.v)}</span><span class="chev" aria-hidden="true"></span></summary><div class="body">${img(x,'lazy')}<div><p>${x.d}</p>${info(x)}</div></div></details>`).join('');
