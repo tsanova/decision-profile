@@ -60,11 +60,66 @@ p{margin:0 0 12px;max-width:68ch}
 </header>
 
 <style>
+.ill{background:#e3eef9;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:18px}
+.ill img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}
+#leading h2,#others h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+#leading .sub,#others .sub{color:var(--soft);margin-bottom:24px}
+.lcard{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(18px,3vw,44px);align-items:start;padding-block:22px}
+.lcard+.lcard{border-top:1px solid var(--line)}
+.lcard .tag{display:inline-block;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px}
+.lcard h3{font-size:clamp(28px,3.6vw,38px);font-weight:800;color:var(--accent);margin:10px 0 4px}
+.score{font-size:15px;color:var(--soft);margin-bottom:12px}
+dl.info{margin:14px 0 0;display:grid;gap:12px}
+dl.info dt{font-weight:600}
+dl.info dd{margin:0;color:var(--soft)}
+#others{padding-top:0}
+.acc{border-top:1px solid var(--line)}
+.acc:last-child{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:18px 4px;min-height:56px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary b{font-size:20px;font-weight:700}
+.acc summary .v{color:var(--soft);font-variant-numeric:tabular-nums;font-weight:600}
+.acc summary .chev{width:12px;height:12px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.acc[open] summary .chev{transform:rotate(-135deg) translateY(-3px)}
+.acc summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.acc .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(16px,3vw,36px);padding:0 4px 22px}
+.acc .ill{padding:12px}.acc .ill img{max-height:150px}
+#know{background:var(--hero);color:var(--hero-ink)}
+#know .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(20px,4vw,56px);align-items:center}
+#know img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+#know h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:14px}
+#know p{font-size:clamp(18px,2.1vw,22px);line-height:1.45;max-width:52ch;margin:0;color:#dbe5f1}
 #about{background:var(--sky)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px)}
 #about h2{font-size:clamp(24px,3vw,32px)}
-@media(max-width:760px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.lcard,.acc .body,#know .wrap,#about .wrap{grid-template-columns:minmax(0,1fr)}.acc .ill img{max-height:130px}#know img{max-width:220px}}
 </style>
+<section id="leading" class="band">
+  <div class="wrap">
+    <h2 id="leadh">Your leading style</h2>
+    <p class="sub">The style that describes you most strongly today.</p>
+    <div id="lcards"></div>
+  </div>
+</section>
+
+<section id="others" class="band">
+  <div class="wrap">
+    <h2>Your other styles</h2>
+    <p class="sub">Everyone uses all five to some degree. Tap a style to read more.</p>
+    <div id="acc"></div>
+  </div>
+</section>
+
+<section id="know" class="band">
+  <div class="wrap">
+    <img src="img/know-light.png" alt="" width="473" height="640" loading="lazy">
+    <div>
+      <h2>Good to know</h2>
+      <p>Most people use more than one style, depending on the situation. No style is better or worse than another, and your scores are not a test of ability. They simply describe how you tend to approach important decisions. Researchers suggest that a good balance between careful thinking and gut feeling often works best.</p>
+    </div>
+  </div>
+</section>
+
 <section id="about" class="band">
   <div class="wrap">
     <h2>About these scores</h2>
@@ -76,37 +131,6 @@ p{margin:0 0 12px;max-width:68ch}
 </section>
 
 <style>
-#styles h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
-#styles .sub{color:var(--soft);margin-bottom:28px}
-.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding-block:26px;border-top:1px solid var(--line)}
-.card h3{font-size:clamp(24px,3vw,30px);font-weight:800}
-.card .score{font-size:15px;color:var(--soft);margin-top:6px}
-.card.top h3{color:var(--accent)}
-.card .tag{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px}
-.card dl{margin:12px 0 0;display:grid;gap:10px}
-.card dt{font-weight:600}
-.card dd{margin:0;color:var(--soft)}
-@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="styles" class="band">
-  <div class="wrap">
-    <h2>All five styles, from your highest to your lowest</h2>
-    <p class="sub">Everyone uses all five to some degree. What matters is the mix and the situation.</p>
-    <div id="cards"></div>
-  </div>
-</section>
-
-<style>
-#know{background:var(--hero);color:var(--hero-ink)}
-#know p{font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:60ch;margin:0}
-#refs h2{font-size:22px;margin-bottom:14px}
-#refs li{color:var(--soft);font-size:15px;margin-bottom:8px;max-width:90ch}
-#refs a{color:inherit;overflow-wrap:anywhere}
-</style>
-<section id="know" class="band">
-  <div class="wrap"><p><b>Good to know.</b> Most people use more than one style, depending on the situation. No style is better or worse than another, and your scores are not a test of ability. It simply describes how you tend to approach important decisions. Researchers suggest that a good balance between careful thinking and gut feeling often works best.</p></div>
-</section>
-<style>
 #study h2{font-size:22px;margin-bottom:10px}
 #study p{max-width:65ch;margin:0;line-height:1.55}
 #study a{color:#c4432a;font-weight:600}
@@ -117,9 +141,21 @@ p{margin:0 0 12px;max-width:68ch}
     <p>This survey looks at how decision-making styles and consumer self-confidence relate to how people use and trust AI when shopping. Thank you for helping! If you have any questions or would like to hear about the findings, please contact Rossitsa Tsanova, <a href="mailto:rossitsa.tsanova@gmail.com">rossitsa.tsanova@gmail.com</a>.</p>
   </div>
 </section>
+<style>
+#refs{padding-top:0}
+#refs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:20px;font-weight:700;min-height:56px}
+#refs summary::-webkit-details-marker{display:none}
+#refs summary .chev{width:12px;height:12px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+#refs details[open] summary .chev{transform:rotate(-135deg) translateY(-3px)}
+#refs details[open] summary{border-bottom:0}
+#refs ul{margin:4px 0 0;padding-left:20px}
+#refs li{color:var(--soft);font-size:15px;margin-bottom:8px;max-width:90ch}
+#refs a{color:inherit;overflow-wrap:anywhere}
+</style>
 <section id="refs" class="band">
   <div class="wrap">
-    <h2>References</h2>
+    <details>
+    <summary>References (7) <span class="chev" aria-hidden="true"></span></summary>
     <ul>
       <li>Allwood, C. M., &amp; Salo, I. (2012). Decision-making styles and stress. <i>International Journal of Stress Management, 19</i>(1), 34–47. <a href="https://doi.org/10.1037/a0027420">https://doi.org/10.1037/a0027420</a></li>
       <li>Aydemir Dev, M., &amp; Bayram Arlı, N. (2025). The role of personality traits and decision-making styles in career decision-making difficulties. <i>Behavioral Sciences, 15</i>(2), 159. <a href="https://doi.org/10.3390/bs15020159">https://doi.org/10.3390/bs15020159</a></li>
@@ -129,6 +165,7 @@ p{margin:0 0 12px;max-width:68ch}
       <li>Loo, R. (2000). A psychometric evaluation of the General Decision-Making Style Inventory. <i>Personality and Individual Differences, 29</i>(5), 895–905. <a href="https://doi.org/10.1016/S0191-8869(99)00241-X">https://doi.org/10.1016/S0191-8869(99)00241-X</a></li>
       <li>Scott, S. G., &amp; Bruce, R. A. (1995). Decision-making style: The development and assessment of a new measure. <i>Educational and Psychological Measurement, 55</i>(5), 818–831. <a href="https://doi.org/10.1177/0013164495055005017">https://doi.org/10.1177/0013164495055005017</a></li>
     </ul>
+    </details>
   </div>
 </section>
 
@@ -158,7 +195,17 @@ const f=v=>v.toFixed(1);
 const bars=document.getElementById('bars');
 bars.innerHTML=sorted.map(x=>`<div class="row${x.top?' top':''}"><b>${x.n}</b><div class="track"><div class="fill" data-w="${(x.v-1)/4*100}"></div></div><span class="val">${f(x.v)}</span></div>`).join('');
 requestAnimationFrame(()=>requestAnimationFrame(()=>bars.querySelectorAll('.fill').forEach(e=>e.style.width=Math.max(2,e.dataset.w)+'%')));
-document.getElementById('cards').innerHTML=sorted.map(x=>`<article class="card${x.top?' top':''}"><div><h3>${x.n}</h3><div class="score">Your score: ${f(x.v)} of 5</div>${x.top?'<span class="tag">Leading style</span>':''}</div><div><p>${x.d}</p><dl>${x.h?`<div><dt>When it helps</dt><dd>${x.h}</dd></div>`:''}${x.g?`<div><dt>Good to know</dt><dd>${x.g}</dd></div>`:''}${x.m?`<div><dt>Good to keep in mind</dt><dd>${x.m}</dd></div>`:''}</dl></div></article>`).join('');
+const IMG={r:'rational',i:'intuitive',d:'dependent',a:'avoidant',s:'spontaneous'};
+const info=x=>`<dl class="info">${x.h?`<div><dt>When it helps</dt><dd>${x.h}</dd></div>`:''}${x.g?`<div><dt>Good to know</dt><dd>${x.g}</dd></div>`:''}${x.m?`<div><dt>Good to keep in mind</dt><dd>${x.m}</dd></div>`:''}</dl>`;
+const img=(x,w)=>`<div class="ill"><img src="img/${IMG[x.k]}.png" alt="" loading="${w}"></div>`;
+const top=sorted.filter(x=>x.top), rest=sorted.filter(x=>!x.top);
+document.getElementById('leadh').textContent=top.length>1?'Your leading styles':'Your leading style';
+document.querySelector('#leading .sub').textContent=top.length>1?'The styles that describe you most strongly today.':'The style that describes you most strongly today.';
+document.getElementById('lcards').innerHTML=top.map(x=>`<article class="lcard">${img(x,'eager')}<div><span class="tag">Leading style</span><h3>${x.n}</h3><div class="score">Your score: ${f(x.v)} of 5</div><p>${x.d}</p>${info(x)}</div></article>`).join('');
+if(!rest.length)document.getElementById('others').hidden=true;
+const acc=document.getElementById('acc');
+acc.innerHTML=rest.map(x=>`<details class="acc"><summary><b>${x.n}</b><span class="v">${f(x.v)}</span><span class="chev" aria-hidden="true"></span></summary><div class="body">${img(x,'lazy')}<div><p>${x.d}</p>${info(x)}</div></div></details>`).join('');
+acc.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)acc.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
 }
 </script>
 </body>
