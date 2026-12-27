@@ -131,14 +131,16 @@ dl.info dd{margin:0;color:var(--soft)}
 </section>
 
 <style>
-#study h2{font-size:22px;margin-bottom:10px}
-#study p{max-width:65ch;margin:0;line-height:1.55}
+#study .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px)}
+#study h2{font-size:clamp(24px,3vw,32px)}
+#study p{max-width:68ch;margin:0}
+@media(max-width:760px){#study .wrap{grid-template-columns:minmax(0,1fr)}#study h2{margin-bottom:-8px}}
 #study a{color:#c4432a;font-weight:600}
 </style>
 <section id="study" class="band">
   <div class="wrap">
     <h2>About this study</h2>
-    <p>This survey looks at how decision-making styles and consumer self-confidence relate to how people use and trust AI when shopping. Thank you for helping! If you have any questions or would like to hear about the findings, please contact Rossitsa Tsanova, <a href="mailto:rossitsa.tsanova@gmail.com">rossitsa.tsanova@gmail.com</a>.</p>
+    <div><p>This survey looks at how decision-making styles and consumer self-confidence relate to how people use and trust AI when shopping. Thank you for helping! If you have any questions or would like to hear about the findings, please contact Rossitsa Tsanova, <a href="mailto:rossitsa.tsanova@gmail.com">rossitsa.tsanova@gmail.com</a>.</p></div>
   </div>
 </section>
 <style>
