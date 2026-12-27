@@ -89,6 +89,7 @@ dl.info dd{margin:0;color:var(--soft)}
 #know .khead{display:flex;align-items:center;gap:clamp(16px,3vw,28px);margin-bottom:18px}
 #know img{display:block;width:clamp(90px,14vw,140px);height:auto;flex:none;transform:scaleX(-1)}
 #know h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin:0}
+@media(min-width:761px){#know .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"img title" "img text";column-gap:clamp(32px,5vw,64px);row-gap:16px;align-items:center}#know .khead{display:contents}#know img{grid-area:img;width:clamp(170px,18vw,230px)}#know h2{grid-area:title;align-self:end}#know .wrap>div:last-child{grid-area:text;align-self:start}}
 #know p{font-size:clamp(18px,2.1vw,22px);line-height:1.45;max-width:52ch;margin:0;color:#dbe5f1}
 #about{background:var(--sky)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px)}
