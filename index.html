@@ -37,8 +37,10 @@ p{margin:0 0 12px;max-width:68ch}
 .row.top .fill{background:var(--accent)}
 .row.top b{color:var(--accent)}
 .val{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
-.scale{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:12px;color:#c8d6e8;font-size:13px}
-.scale span{display:flex;justify-content:space-between}
+.scale{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:12px;color:#c8d6e8}
+.scale span{position:relative;height:1.2em}
+.scale em{position:absolute;top:0;transform:translateX(-50%);font-size:13px}
+.scale em:nth-child(1){left:0}.scale em:nth-child(2){left:25%}.scale em:nth-child(3){left:50%}.scale em:nth-child(4){left:75%}.scale em:nth-child(5){left:100%}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}.row,.scale{grid-template-columns:6.5em minmax(0,1fr) 2.6em}}
 </style>
 <header id="hero" class="band">
