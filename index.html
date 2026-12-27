@@ -73,6 +73,12 @@ p{margin:0 0 12px;max-width:68ch}
 dl.info{margin:14px 0 0;display:grid;gap:12px}
 dl.info dt{font-weight:600}
 dl.info dd{margin:0;color:var(--soft)}
+.invite{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--sky);border-radius:14px;padding:16px 20px;margin-top:8px}
+.invite p{margin:0;flex:1 1 260px}
+.sharebtn{font:inherit;font-weight:600;background:#c4432a;color:#fff;border:0;border-radius:10px;padding:12px 20px;min-height:48px;cursor:pointer}
+.sharebtn:hover{background:#a9361f}
+.sharebtn:focus-visible{outline:2px solid #1f3a5f;outline-offset:2px}
+.copied{font-size:14px;color:var(--soft)}
 #others{padding-top:0}
 .acc{border-top:1px solid var(--line)}
 .acc:last-child{border-bottom:1px solid var(--line)}
@@ -101,6 +107,11 @@ dl.info dd{margin:0;color:var(--soft)}
     <h2 id="leadh">Your leading style</h2>
     <p class="sub">The style that describes your decision-making most strongly today.</p>
     <div id="lcards"></div>
+    <div class="invite">
+      <p><b>Curious how your friends decide?</b> Send them the survey and compare your styles.</p>
+      <button type="button" class="sharebtn" data-src="share">Share the survey</button>
+      <span class="copied" aria-live="polite"></span>
+    </div>
   </div>
 </section>
 
@@ -208,6 +219,14 @@ document.getElementById('lcards').innerHTML=top.map(x=>`<article class="lcard">$
 if(!rest.length)document.getElementById('others').hidden=true;
 const acc=document.getElementById('acc');
 acc.innerHTML=rest.map(x=>`<details class="acc"><summary><b>${x.n}</b><span class="v">${f(x.v)}</span><span class="chev" aria-hidden="true"></span></summary><div class="body">${img(x,'lazy')}<div><p>${x.d}</p>${info(x)}</div></div></details>`).join('');
+const SHARE_URL='https://tsanova.github.io/dms-and-ai/';
+document.querySelectorAll('.sharebtn').forEach(btn=>btn.addEventListener('click',async()=>{
+  const url=SHARE_URL+'?src='+encodeURIComponent(btn.dataset.src||'share');
+  const data={title:'Decision-making styles & AI',text:'How do you make decisions? This short survey shows your decision-making style scores at the end. It takes 12\u201315 minutes and helps a master\u2019s study at Sofia University.',url};
+  const note=btn.parentElement.querySelector('.copied');
+  if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);if(note)note.textContent='Link copied. Paste it anywhere to share.'}catch(e){if(note)note.textContent=url}
+}));
 acc.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)acc.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
 }
 </script>
