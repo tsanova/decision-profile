@@ -79,6 +79,8 @@ dl.info dd{margin:0;color:var(--soft)}
 .sharebtn:hover{background:#a9361f}
 .sharebtn:focus-visible{outline:2px solid #1f3a5f;outline-offset:2px}
 .copied{font-size:14px;color:var(--soft)}
+.sharealt{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 16px;min-height:48px;cursor:pointer}
+.sharealt:hover{border-color:var(--soft)}
 #others{padding-top:0}
 .acc{border-top:1px solid var(--line)}
 .acc:last-child{border-bottom:1px solid var(--line)}
@@ -110,6 +112,7 @@ dl.info dd{margin:0;color:var(--soft)}
     <div class="invite">
       <p><b>Curious how your friends decide?</b> Send them the survey and compare your styles.</p>
       <button type="button" class="sharebtn" data-src="share">Share the survey</button>
+      <button type="button" class="sharealt" id="sharecard">Share my result</button>
       <span class="copied" aria-live="polite"></span>
     </div>
   </div>
@@ -231,9 +234,50 @@ if(!rest.length)document.getElementById('others').hidden=true;
 const acc=document.getElementById('acc');
 acc.innerHTML=rest.map(x=>`<details class="acc"><summary><b>${x.n}</b><span class="v">${f(x.v)}</span><span class="chev" aria-hidden="true"></span></summary><div class="body">${img(x,'lazy')}<div><p>${x.d}</p>${info(x)}</div></div></details>`).join('');
 const SHARE_URL='https://tsanova.github.io/dms-and-ai/';
+const CARD_VARIANT='compare';
+async function makeCard(){
+  const W=1080,H=1920,P=90,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  try{await Promise.all(['800 88px Figtree','600 36px Figtree','400 36px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
+  const F=(w,s)=>`${w} ${s}px Figtree, system-ui, sans-serif`;
+  g.fillStyle='#1f3a5f';g.fillRect(0,0,W,H);
+  const first=top[0];
+  const im=new Image();im.src='img/'+IMG[first.k]+'-light.png';
+  await new Promise(r=>{im.onload=r;im.onerror=r});
+  const names=top.map(x=>x.n);
+  const parts=[['I\u2019m mostly ','#ffffff']];
+  names.forEach((n,i)=>{if(i)parts.push([i===names.length-1?' and ':', ','#ffffff']);parts.push([n,'#ff6b4a'])});
+  parts.push(['.','#ffffff']);
+  g.font=F(800,names.length>1?78:92);g.textBaseline='alphabetic';
+  const lh=names.length>1?92:108;let x=P,y=P+lh;
+  parts.forEach(([s,col])=>{s.split(/(\s+)/).forEach(w=>{if(!w)return;const ww=g.measureText(w).width;if(x+ww>W-P&&w.trim()){x=P;y+=lh}if(!w.trim()&&x===P)return;g.fillStyle=col;g.fillText(w,x,y);x+=ww})});
+  y+=lh;g.fillStyle='#ffffff';g.fillText('What about you?',P,y);
+  const py=y+60,ph=820,pw=W-2*P;
+  const rr=(X,Y,w,h,r)=>{g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath()};
+  g.fillStyle='#2b4c78';rr(P,py,pw,ph,44);g.fill();
+  if(im.naturalWidth){const s=Math.min((pw-160)/im.naturalWidth,(ph-140)/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.drawImage(im,P+(pw-iw)/2,py+(ph-ih)/2+20,iw,ih)}
+  const cx=P+pw-140,cy=py+140;g.fillStyle='#ff6b4a';g.beginPath();g.arc(cx,cy,112,0,Math.PI*2);g.fill();
+  g.fillStyle='#fff';g.textAlign='center';g.font=F(800,86);g.fillText(f(first.v),cx,cy+18);g.font=F(600,32);g.fillText('of 5',cx,cy+64);g.textAlign='left';
+  let px=P,pyy=py+ph+56;g.font=F(600,36);
+  ['72 questions','12 min','Sofia University study'].forEach(s=>{const w=g.measureText(s).width+56;if(px+w>W-P){px=P;pyy+=84}g.fillStyle='rgba(255,255,255,.14)';rr(px,pyy,w,66,33);g.fill();g.fillStyle='#e3eef9';g.fillText(s,px+28,pyy+45);px+=w+16});
+  const fh=230,fy=H-P-fh;g.fillStyle='#fff';rr(P,fy,pw,fh,36);g.fill();
+  g.fillStyle='#1f3a5f';g.font=F(800,58);g.fillText('Compare with me',P+56,fy+100);
+  g.font=F(400,40);g.fillStyle='#2b4c78';g.fillText('tsanova.github.io/dms-and-ai',P+56,fy+168);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+window.__makeCard=makeCard;
+document.getElementById('sharecard').addEventListener('click',async e=>{
+  const btn=e.currentTarget,note=btn.parentElement.querySelector('.copied');btn.disabled=true;const old=btn.textContent;btn.textContent='Preparing\u2026';
+  try{
+    const blob=await makeCard();const file=new File([blob],'my-decision-making-style.png',{type:'image/png'});
+    const url=SHARE_URL+'?src=share-card-'+CARD_VARIANT;
+    const text=`I\u2019m mostly ${top.map(x=>x.n).join(' and ')}. What about you? A 12-minute research survey on how people make decisions: ${url}`;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text})}catch(err){}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();try{await navigator.clipboard.writeText(text)}catch(err){}if(note)note.textContent='Image downloaded. The link is copied too.'}
+  }finally{btn.disabled=false;btn.textContent=old}
+});
 document.querySelectorAll('.sharebtn').forEach(btn=>btn.addEventListener('click',async()=>{
   const url=SHARE_URL+'?src='+encodeURIComponent(btn.dataset.src||'share');
-  const data={title:'Decision-making styles & AI',text:'How do you make decisions? This short survey shows your decision-making style scores at the end. It takes 12\u201315 minutes and helps a master\u2019s study at Sofia University.',url};
+  const data={title:'Decision-making styles & AI',text:'How do you make decisions? This master\u2019s study at Sofia University takes 12\u201315 minutes, and at the end you\u2019ll see your decision-making style scores.',url};
   const note=btn.parentElement.querySelector('.copied');
   if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);if(note)note.textContent='Link copied. Paste it anywhere to share.'}catch(e){if(note)note.textContent=url}
