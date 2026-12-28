@@ -236,7 +236,7 @@ acc.innerHTML=rest.map(x=>`<details class="acc"><summary><b>${x.n}</b><span clas
 const SHARE_URL='https://tsanova.github.io/dms-and-ai/';
 const CARD_VARIANT='compare';
 async function makeCard(){
-  const W=1080,H=1920,P=90,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const W=1080,H=1350,P=80,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   try{await Promise.all(['800 88px Figtree','600 36px Figtree','400 36px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
   const F=(w,s)=>`${w} ${s}px Figtree, system-ui, sans-serif`;
   g.fillStyle='#1f3a5f';g.fillRect(0,0,W,H);
@@ -248,23 +248,23 @@ async function makeCard(){
   const parts=[[many?'My leading decision-making styles are ':'My leading decision-making style is ','#ffffff']];
   names.forEach((n,i)=>{if(i)parts.push([i===names.length-1?' and ':', ','#ffffff']);parts.push([n,'#ff6b4a'])});
   parts.push(['.','#ffffff']);
-  const fs=many?68:76,lh=fs*1.18;g.font=F(800,fs);g.textBaseline='alphabetic';
+  const fs=many?58:66,lh=fs*1.16;g.font=F(800,fs);g.textBaseline='alphabetic';
   let x=P,y=P+lh;
   parts.forEach(([s,col])=>{s.split(/(\s+)/).forEach(w=>{if(!w)return;const ww=g.measureText(w).width;if(x+ww>W-P&&w.trim()){x=P;y+=lh}if(!w.trim()&&x===P)return;g.fillStyle=col;g.fillText(w,x,y);x+=ww})});
   y+=lh;g.fillStyle='#ffffff';g.fillText('What about yours?',P,y);
   const rr=(X,Y,w,h,r)=>{g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath()};
   const wrap=(txt,maxW)=>{const out=[];let line='';txt.split(' ').forEach(w=>{const tst=line?line+' '+w:w;if(g.measureText(tst).width>maxW&&line){out.push(line);line=w}else line=tst});if(line)out.push(line);return out};
-  g.font=F(400,44);const sub=wrap('Find out in a 12-minute research survey on how people make decisions.',W-2*P);
-  const subH=sub.length*60;
-  const py=y+60,pw=W-2*P,ph=H-P-230-64-subH-56-py;
+  g.font=F(400,38);const sub=wrap('Find out in a 12-minute research survey on how people make decisions.',W-2*P);
+  const subH=sub.length*52;
+  const py=y+44,pw=W-2*P,ph=H-P-190-44-subH-40-py;
   g.fillStyle='#2b4c78';rr(P,py,pw,ph,44);g.fill();
-  if(im.naturalWidth){const s=Math.min((pw-260)/im.naturalWidth,Math.min(ph-140,640)/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.drawImage(im,P+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
-  const cx=P+pw-130,cy=py+130;g.fillStyle='#ff6b4a';g.beginPath();g.arc(cx,cy,104,0,Math.PI*2);g.fill();
-  g.fillStyle='#fff';g.textAlign='center';g.font=F(800,80);g.fillText(f(first.v),cx,cy+16);g.font=F(600,30);g.fillText('of 5',cx,cy+60);g.textAlign='left';
-  g.font=F(400,44);g.fillStyle='#dbe5f1';sub.forEach((l,k)=>g.fillText(l,P,py+ph+56+44+k*60));
-  const fh=230,fy=H-P-fh;g.fillStyle='#fff';rr(P,fy,pw,fh,36);g.fill();
-  g.fillStyle='#1f3a5f';g.font=F(800,58);g.fillText('Compare with me',P+56,fy+100);
-  g.font=F(400,40);g.fillStyle='#2b4c78';g.fillText('tsanova.github.io/dms-and-ai',P+56,fy+168);
+  if(im.naturalWidth){const s=Math.min((pw-260)/im.naturalWidth,Math.min(ph-90,520)/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.drawImage(im,P+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
+  const cx=P+pw-110,cy=py+110;g.fillStyle='#ff6b4a';g.beginPath();g.arc(cx,cy,88,0,Math.PI*2);g.fill();
+  g.fillStyle='#fff';g.textAlign='center';g.font=F(800,68);g.fillText(f(first.v),cx,cy+14);g.font=F(600,26);g.fillText('of 5',cx,cy+52);g.textAlign='left';
+  g.font=F(400,38);g.fillStyle='#dbe5f1';sub.forEach((l,k)=>g.fillText(l,P,py+ph+40+38+k*52));
+  const fh=190,fy=H-P-fh;g.fillStyle='#fff';rr(P,fy,pw,fh,36);g.fill();
+  g.fillStyle='#1f3a5f';g.font=F(800,52);g.fillText('Compare with me',P+50,fy+86);
+  g.font=F(400,36);g.fillStyle='#2b4c78';g.fillText('tsanova.github.io/dms-and-ai',P+50,fy+144);
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 window.__makeCard=makeCard;
