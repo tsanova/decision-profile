@@ -256,9 +256,9 @@ async function makeCard(){
   const wrap=(txt,maxW)=>{const out=[];let line='';txt.split(' ').forEach(w=>{const tst=line?line+' '+w:w;if(g.measureText(tst).width>maxW&&line){out.push(line);line=w}else line=tst});if(line)out.push(line);return out};
   g.font=F(400,44);const sub=wrap('Find out in a 12-minute research survey on how people make decisions.',W-2*P);
   const subH=sub.length*60;
-  const py=y+60,pw=W-2*P,ph=Math.min(680,H-P-230-56-subH-56-py);
+  const py=y+60,pw=W-2*P,ph=H-P-230-64-subH-56-py;
   g.fillStyle='#2b4c78';rr(P,py,pw,ph,44);g.fill();
-  if(im.naturalWidth){const s=Math.min((pw-260)/im.naturalWidth,(ph-120)/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.drawImage(im,P+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
+  if(im.naturalWidth){const s=Math.min((pw-260)/im.naturalWidth,Math.min(ph-140,640)/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.drawImage(im,P+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
   const cx=P+pw-130,cy=py+130;g.fillStyle='#ff6b4a';g.beginPath();g.arc(cx,cy,104,0,Math.PI*2);g.fill();
   g.fillStyle='#fff';g.textAlign='center';g.font=F(800,80);g.fillText(f(first.v),cx,cy+16);g.font=F(600,30);g.fillText('of 5',cx,cy+60);g.textAlign='left';
   g.font=F(400,44);g.fillStyle='#dbe5f1';sub.forEach((l,k)=>g.fillText(l,P,py+ph+56+44+k*60));
