@@ -244,21 +244,24 @@ async function makeCard(){
   const im=new Image();im.src='img/'+IMG[first.k]+'-light.png';
   await new Promise(r=>{im.onload=r;im.onerror=r});
   const names=top.map(x=>x.n);
-  const parts=[['I\u2019m mostly ','#ffffff']];
+  const many=names.length>1;
+  const parts=[[many?'My leading decision-making styles are ':'My leading decision-making style is ','#ffffff']];
   names.forEach((n,i)=>{if(i)parts.push([i===names.length-1?' and ':', ','#ffffff']);parts.push([n,'#ff6b4a'])});
   parts.push(['.','#ffffff']);
-  g.font=F(800,names.length>1?78:92);g.textBaseline='alphabetic';
-  const lh=names.length>1?92:108;let x=P,y=P+lh;
+  const fs=many?68:76,lh=fs*1.18;g.font=F(800,fs);g.textBaseline='alphabetic';
+  let x=P,y=P+lh;
   parts.forEach(([s,col])=>{s.split(/(\s+)/).forEach(w=>{if(!w)return;const ww=g.measureText(w).width;if(x+ww>W-P&&w.trim()){x=P;y+=lh}if(!w.trim()&&x===P)return;g.fillStyle=col;g.fillText(w,x,y);x+=ww})});
-  y+=lh;g.fillStyle='#ffffff';g.fillText('What about you?',P,y);
-  const py=y+60,pw=W-2*P,ph=Math.min(1000,H-P-230-56-66-56-py);
+  y+=lh;g.fillStyle='#ffffff';g.fillText('What about yours?',P,y);
   const rr=(X,Y,w,h,r)=>{g.beginPath();g.moveTo(X+r,Y);g.arcTo(X+w,Y,X+w,Y+h,r);g.arcTo(X+w,Y+h,X,Y+h,r);g.arcTo(X,Y+h,X,Y,r);g.arcTo(X,Y,X+w,Y,r);g.closePath()};
+  const wrap=(txt,maxW)=>{const out=[];let line='';txt.split(' ').forEach(w=>{const tst=line?line+' '+w:w;if(g.measureText(tst).width>maxW&&line){out.push(line);line=w}else line=tst});if(line)out.push(line);return out};
+  g.font=F(400,44);const sub=wrap('Find out in a 12-minute research survey on how people make decisions.',W-2*P);
+  const subH=sub.length*60;
+  const py=y+60,pw=W-2*P,ph=Math.min(680,H-P-230-56-subH-56-py);
   g.fillStyle='#2b4c78';rr(P,py,pw,ph,44);g.fill();
-  if(im.naturalWidth){const s=Math.min((pw-160)/im.naturalWidth,(ph-140)/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.drawImage(im,P+(pw-iw)/2,py+(ph-ih)/2+20,iw,ih)}
-  const cx=P+pw-140,cy=py+140;g.fillStyle='#ff6b4a';g.beginPath();g.arc(cx,cy,112,0,Math.PI*2);g.fill();
-  g.fillStyle='#fff';g.textAlign='center';g.font=F(800,86);g.fillText(f(first.v),cx,cy+18);g.font=F(600,32);g.fillText('of 5',cx,cy+64);g.textAlign='left';
-  let px=P,pyy=py+ph+56;g.font=F(600,36);
-  ['72 questions','12 min','Sofia University study'].forEach(s=>{const w=g.measureText(s).width+56;if(px+w>W-P){px=P;pyy+=84}g.fillStyle='rgba(255,255,255,.14)';rr(px,pyy,w,66,33);g.fill();g.fillStyle='#e3eef9';g.fillText(s,px+28,pyy+45);px+=w+16});
+  if(im.naturalWidth){const s=Math.min((pw-260)/im.naturalWidth,(ph-120)/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;g.drawImage(im,P+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
+  const cx=P+pw-130,cy=py+130;g.fillStyle='#ff6b4a';g.beginPath();g.arc(cx,cy,104,0,Math.PI*2);g.fill();
+  g.fillStyle='#fff';g.textAlign='center';g.font=F(800,80);g.fillText(f(first.v),cx,cy+16);g.font=F(600,30);g.fillText('of 5',cx,cy+60);g.textAlign='left';
+  g.font=F(400,44);g.fillStyle='#dbe5f1';sub.forEach((l,k)=>g.fillText(l,P,py+ph+56+44+k*60));
   const fh=230,fy=H-P-fh;g.fillStyle='#fff';rr(P,fy,pw,fh,36);g.fill();
   g.fillStyle='#1f3a5f';g.font=F(800,58);g.fillText('Compare with me',P+56,fy+100);
   g.font=F(400,40);g.fillStyle='#2b4c78';g.fillText('tsanova.github.io/dms-and-ai',P+56,fy+168);
@@ -270,7 +273,7 @@ document.getElementById('sharecard').addEventListener('click',async e=>{
   try{
     const blob=await makeCard();const file=new File([blob],'my-decision-making-style.png',{type:'image/png'});
     const url=SHARE_URL+'?src=share-card-'+CARD_VARIANT;
-    const text=`I\u2019m mostly ${top.map(x=>x.n).join(' and ')}. What about you? A 12-minute research survey on how people make decisions: ${url}`;
+    const text=`My leading decision-making style${top.length>1?'s are':' is'} ${top.map(x=>x.n).join(' and ')}. What about yours? Find out in a 12-minute research survey on how people make decisions: ${url}`;
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text})}catch(err){}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();try{await navigator.clipboard.writeText(text)}catch(err){}if(note)note.textContent='Image downloaded. The link is copied too.'}
   }finally{btn.disabled=false;btn.textContent=old}
