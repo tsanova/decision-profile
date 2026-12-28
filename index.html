@@ -268,15 +268,22 @@ async function makeCard(){
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 window.__makeCard=makeCard;
+let cardBlob=null;const cardReady=makeCard().then(b=>cardBlob=b).catch(()=>null);
+const isMobile=matchMedia('(pointer:coarse)').matches;
+function downloadCard(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 document.getElementById('sharecard').addEventListener('click',async e=>{
-  const btn=e.currentTarget,note=btn.parentElement.querySelector('.copied');btn.disabled=true;const old=btn.textContent;btn.textContent='Preparing\u2026';
-  try{
-    const blob=await makeCard();const file=new File([blob],'my-decision-making-style.png',{type:'image/png'});
-    const url=SHARE_URL+'?src=share-card-'+CARD_VARIANT;
-    const text=`My leading decision-making style${top.length>1?'s are':' is'} ${top.map(x=>x.n).join(' and ')}. What about yours? Find out in a 12-minute research survey on how people make decisions: ${url}`;
-    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text})}catch(err){}}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();try{await navigator.clipboard.writeText(text)}catch(err){}if(note)note.textContent='Image downloaded. The link is copied too.'}
-  }finally{btn.disabled=false;btn.textContent=old}
+  const btn=e.currentTarget,note=btn.parentElement.querySelector('.copied');
+  const url=SHARE_URL+'?src=share-card-'+CARD_VARIANT;
+  const text=`My leading decision-making style${top.length>1?'s are':' is'} ${top.map(x=>x.n).join(' and ')}. What about yours? Find out in a 12-minute research survey on how people make decisions: ${url}`;
+  const name='my-decision-making-style.png';
+  let blob=cardBlob;
+  if(!blob){btn.textContent='Preparing\u2026';blob=await cardReady;btn.textContent='Share my result';if(!blob){if(note)note.textContent='Sorry, the image could not be created.';return}}
+  const file=new File([blob],name,{type:'image/png'});
+  if(isMobile&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],text});return}catch(err){if(err&&err.name==='AbortError')return}
+  }
+  downloadCard(blob,name);
+  try{await navigator.clipboard.writeText(text);if(note)note.textContent='Image downloaded. The text with the link is copied too.'}catch(err){if(note)note.textContent='Image downloaded.'}
 });
 document.querySelectorAll('.sharebtn').forEach(btn=>btn.addEventListener('click',async()=>{
   const url=SHARE_URL+'?src='+encodeURIComponent(btn.dataset.src||'share');
