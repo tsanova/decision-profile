@@ -289,7 +289,7 @@ document.querySelectorAll('.sharebtn').forEach(btn=>btn.addEventListener('click'
   const url=SHARE_URL+'?src='+encodeURIComponent(btn.dataset.src||'share');
   const data={title:'Decision-making styles & AI',text:'How do you make decisions? This master\u2019s study at Sofia University takes 12\u201315 minutes, and at the end you\u2019ll see your decision-making style scores.',url};
   const note=btn.parentElement.querySelector('.copied');
-  if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);if(note)note.textContent='Link copied. Paste it anywhere to share.'}catch(e){if(note)note.textContent=url}
 }));
 acc.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)acc.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
